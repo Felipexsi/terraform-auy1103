@@ -30,7 +30,9 @@ locals {
   # ALB y target groups admiten máximo 32 caracteres. substr() recorta la
   # base a 20 caracteres (sin dejar guion final) y el ambiente nunca se pierde:
   # 20 + "-prod" (5) + "-web" (4) + "-tg" (3) = 32 como máximo.
-  prefijo_lb = format("%s-%s", replace(substr(local.nombre_base, 0, 20), "/-+$/", ""), var.environment)
+  # El largo de la base depende del ambiente (staging es más largo que prod):
+  # 24 - length(ambiente) deja siempre 32 caracteres como máximo.
+  prefijo_lb = format("%s-%s", replace(substr(local.nombre_base, 0, 24 - length(var.environment)), "/-+$/", ""), var.environment)
 
   # Nombre de la base de datos MySQL: solo letras, números y guion bajo.
   nombre_db = replace(local.nombre_base, "-", "_")
@@ -51,7 +53,7 @@ locals {
   }
 
   tags_ambiente = {
-    Criticidad = local.es_prod ? "Alta" : "Baja"
+    Criticidad = lookup({ prod = "Alta", staging = "Media" }, var.environment, "Baja")
   }
 
   tags_comunes = merge(local.tags_base, local.tags_ambiente)
@@ -60,9 +62,10 @@ locals {
   # 4. Mapa de configuración por ambiente (estándar de la compañía)
   # ---------------------------------------------------------------------------
   config_por_ambiente = {
-    dev  = { backends = 2, tipo_instancia = "t3.micro", retencion_backups = 1 }
-    qa   = { backends = 3, tipo_instancia = "t3.micro", retencion_backups = 3 }
-    prod = { backends = 4, tipo_instancia = "t3.small", retencion_backups = 7 }
+    dev     = { backends = 2, tipo_instancia = "t3.micro", retencion_backups = 1 }
+    qa      = { backends = 3, tipo_instancia = "t3.micro", retencion_backups = 3 }
+    staging = { backends = 3, tipo_instancia = "t3.small", retencion_backups = 5 }
+    prod    = { backends = 4, tipo_instancia = "t3.small", retencion_backups = 7 }
   }
 
   # Valores de respaldo si el ambiente no existiera en el mapa.
@@ -73,7 +76,9 @@ locals {
 
   # lookup() con valor por defecto sobre la fila seleccionada.
   cantidad_backends = lookup(local.config, "backends", 1)
-  tipo_instancia    = lookup(local.config, "tipo_instancia", "t3.micro")
+  # Tamaño de instancia: si se entrega var.tipo_instancia (no null) manda ese;
+  # si no, se usa el estándar del ambiente. coalesce() devuelve el primer no nulo.
+  tipo_instancia = coalesce(var.tipo_instancia, lookup(local.config, "tipo_instancia", "t3.micro"))
   retencion_backups = lookup(local.config, "retencion_backups", 1)
 
   # ---------------------------------------------------------------------------
@@ -115,31 +120,10 @@ locals {
   # ---------------------------------------------------------------------------
   ip_admin = format("%s/32", trimspace(data.http.mi_ip.response_body))
 
+  # La política viene de var.reglas_seguridad (parametrizable por .tfvars).
+  # Las reglas sin cidr (null) usan la IP del estudiante.
   reglas_seguridad = [
-    {
-      nombre      = "http-publico"
-      destino     = "alb"
-      puerto      = 80
-      cidr        = "0.0.0.0/0"
-      ambientes   = ["dev", "qa", "prod"]
-      descripcion = "HTTP publico hacia los balanceadores"
-    },
-    {
-      nombre      = "ssh-admin"
-      destino     = "servidores"
-      puerto      = 22
-      cidr        = local.ip_admin
-      ambientes   = ["dev"]
-      descripcion = "SSH de administracion desde la IP del estudiante"
-    },
-    {
-      nombre      = "mysql-admin"
-      destino     = "rds"
-      puerto      = 3306
-      cidr        = local.ip_admin
-      ambientes   = ["dev"]
-      descripcion = "MySQL desde la IP del estudiante (DBeaver o Workbench)"
-    },
+    for r in var.reglas_seguridad : merge(r, { cidr = coalesce(r.cidr, local.ip_admin) })
   ]
 
   reglas_activas    = [for r in local.reglas_seguridad : r if contains(r.ambientes, var.environment)]

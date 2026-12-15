@@ -1,0 +1,7 @@
+# Backend remoto S3 (IL2.3). Copiar a backend.s3.hcl y ajustar el bucket.
+# Uso:  terraform init -migrate-state -backend-config=backend.s3.hcl
+bucket       = "tf-state-auy1103-felipe"   # el nombre debe ser único en AWS
+key          = "ep3/terraform.tfstate"
+region       = "us-east-1"
+encrypt      = true
+use_lockfile = true                        # bloqueo nativo en S3 (Terraform >= 1.10)

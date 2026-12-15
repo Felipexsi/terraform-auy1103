@@ -6,11 +6,84 @@
 
 variable "environment" {
   type        = string
-  description = "Ambiente a desplegar: dev, qa o prod. Define tamaños, alta disponibilidad y protección de datos."
+  description = "Ambiente a desplegar: dev, qa, staging o prod. Define tamaños, alta disponibilidad y protección de datos."
 
   validation {
-    condition     = contains(["dev", "qa", "prod"], var.environment)
-    error_message = "environment debe ser exactamente 'dev', 'qa' o 'prod' (en minúsculas)."
+    condition     = contains(["dev", "qa", "staging", "prod"], var.environment)
+    error_message = "environment debe ser exactamente 'dev', 'qa', 'staging' o 'prod' (en minúsculas)."
+  }
+}
+
+# -----------------------------------------------------------------------------
+# Parametrización pedida en el examen (Ítem II)
+# -----------------------------------------------------------------------------
+
+variable "tipo_instancia" {
+  type        = string
+  description = "Tamaño de instancia EC2 (ej. t3.micro). null = usa el tamaño estándar del ambiente definido en locals.tf."
+  default     = null
+
+  validation {
+    condition     = var.tipo_instancia == null ? true : can(regex("^[a-z][a-z0-9]*\\.(nano|micro|small|medium|large|xlarge)$", var.tipo_instancia))
+    error_message = "tipo_instancia debe tener la forma familia.tamaño (ej. t3.micro, t3.small, t3.medium)."
+  }
+}
+
+variable "regiones_permitidas" {
+  type        = list(string)
+  description = "Regiones en las que se permite desplegar. aws_region debe estar en esta lista."
+  default     = ["us-east-1", "us-west-2"]
+}
+
+variable "reglas_seguridad" {
+  type = list(object({
+    nombre      = string
+    destino     = string                 # alb | servidores | rds
+    puerto      = number
+    cidr        = optional(string, null) # null = IP pública del estudiante (checkip)
+    ambientes   = list(string)
+    descripcion = string
+  }))
+  description = "Política de seguridad por ambiente: qué puertos se abren, hacia qué grupo y en qué ambientes."
+
+  default = [
+    {
+      nombre      = "http-publico"
+      destino     = "alb"
+      puerto      = 80
+      cidr        = "0.0.0.0/0"
+      ambientes   = ["dev", "qa", "staging", "prod"]
+      descripcion = "HTTP publico hacia los balanceadores"
+    },
+    {
+      nombre      = "ssh-admin"
+      destino     = "servidores"
+      puerto      = 22
+      ambientes   = ["dev"]
+      descripcion = "SSH de administracion desde la IP del estudiante"
+    },
+    {
+      nombre      = "mysql-admin"
+      destino     = "rds"
+      puerto      = 3306
+      ambientes   = ["dev"]
+      descripcion = "MySQL desde la IP del estudiante (DBeaver o Workbench)"
+    },
+  ]
+
+  validation {
+    condition     = alltrue([for r in var.reglas_seguridad : contains(["alb", "servidores", "rds"], r.destino)])
+    error_message = "Cada regla debe tener destino 'alb', 'servidores' o 'rds'."
+  }
+
+  validation {
+    condition     = alltrue([for r in var.reglas_seguridad : r.puerto >= 1 && r.puerto <= 65535])
+    error_message = "El puerto de cada regla debe estar entre 1 y 65535."
+  }
+
+  validation {
+    condition     = alltrue([for r in var.reglas_seguridad : alltrue([for a in r.ambientes : contains(["dev", "qa", "staging", "prod"], a)])])
+    error_message = "Los ambientes de cada regla deben ser dev, qa, staging o prod."
   }
 }
 
@@ -103,8 +176,13 @@ variable "snapshot_restauracion" {
 
 variable "aws_region" {
   type        = string
-  description = "Región de AWS. El Learner Lab trabaja en us-east-1."
+  description = "Región de AWS. El Learner Lab trabaja en us-east-1 (y permite us-west-2)."
   default     = "us-east-1"
+
+  validation {
+    condition     = contains(var.regiones_permitidas, var.aws_region)
+    error_message = "aws_region debe estar en regiones_permitidas (por defecto us-east-1 o us-west-2)."
+  }
 }
 
 variable "asignatura" {
