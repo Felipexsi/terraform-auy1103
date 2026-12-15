@@ -1,0 +1,26 @@
+# Estado: contiene secretos en texto plano (contraseña de RDS). Nunca se entrega.
+*.tfstate
+*.tfstate.*
+terraform.tfstate.d/
+
+# Directorio de trabajo de Terraform (providers y módulos descargados)
+.terraform/
+
+# Planes binarios y logs de depuración
+*.tfplan
+crash.log
+crash.*.log
+terraform.log
+
+# Variables con posibles secretos; los tfvars de ambiente SÍ se entregan
+*.tfvars
+!dev.tfvars
+!qa.tfvars
+!prod.tfvars
+
+# Credenciales
+.aws/
+credentials
+*.pem
+
+# El lock file SÍ se entrega (no se ignora .terraform.lock.hcl)

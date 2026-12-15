@@ -1,0 +1,58 @@
+> local.prefijo
+"empresa-proyecto-dev"
+
+> local.prefijo_lb
+"empresa-proyecto-dev"
+
+> lookup(local.config_por_ambiente, var.environment, local.config_defecto)
+{
+  "backends" = 2
+  "retencion_backups" = 1
+  "tipo_instancia" = "t3.micro"
+}
+
+> lookup(local.config, "tipo_instancia", "t3.micro")
+"t3.micro"
+
+> local.zonas
+tolist([
+  "us-east-1a",
+  "us-east-1b",
+])
+
+> [for i, az in local.zonas : cidrsubnet(var.vpc_cidr, 8, i)]
+[
+  "10.10.0.0/24",
+  "10.10.1.0/24",
+]
+
+> cidrsubnet(var.vpc_cidr, 8, 20)
+"10.10.20.0/24"
+
+> cidrnetmask(var.vpc_cidr)
+"255.255.0.0"
+
+> [for r in local.reglas_seguridad : r.nombre if contains(r.ambientes, var.environment)]
+[
+  "http-publico",
+  "ssh-admin",
+  "mysql-admin",
+]
+
+> local.es_prod ? "NAT habilitado" : format("NAT deshabilitado en %s", upper(var.environment))
+"NAT deshabilitado en DEV"
+
+> !local.es_dev || var.conservar_datos
+false
+
+> local.tags_comunes
+{
+  "Asignatura" = "AUY1103"
+  "Criticidad" = "Baja"
+  "Empresa" = "Empresa"
+  "Environment" = "DEV"
+  "ManagedBy" = "Terraform"
+  "Owner" = "Felipe González"
+  "Project" = "Proyecto"
+}
+

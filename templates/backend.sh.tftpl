@@ -1,0 +1,14 @@
+#!/bin/bash
+# Generado con templatefile(): backend ${numero} del ambiente ${ambiente}.
+set -euxo pipefail
+
+apt-get update -y
+apt-get install -y docker.io
+systemctl enable --now docker
+
+# nginxdemos/hello muestra el nombre y la IP del servidor que respondió:
+# al recargar la URL del ALB se ve el balanceo entre backends.
+docker run -d --restart unless-stopped -p 80:80 \
+  --name backend-${numero} \
+  --label ambiente=${ambiente} \
+  nginxdemos/hello

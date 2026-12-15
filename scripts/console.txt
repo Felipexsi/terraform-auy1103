@@ -1,0 +1,14 @@
+# Expresiones para la sesión de terraform console (Etapa 5).
+# Uso: ./scripts/evidencias.sh console   (o pegarlas una a una en terraform console -var-file=dev.tfvars)
+local.prefijo
+local.prefijo_lb
+lookup(local.config_por_ambiente, var.environment, local.config_defecto)
+lookup(local.config, "tipo_instancia", "t3.micro")
+local.zonas
+[for i, az in local.zonas : cidrsubnet(var.vpc_cidr, 8, i)]
+cidrsubnet(var.vpc_cidr, 8, 20)
+cidrnetmask(var.vpc_cidr)
+[for r in local.reglas_seguridad : r.nombre if contains(r.ambientes, var.environment)]
+local.es_prod ? "NAT habilitado" : format("NAT deshabilitado en %s", upper(var.environment))
+!local.es_dev || var.conservar_datos
+local.tags_comunes

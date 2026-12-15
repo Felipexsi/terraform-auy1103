@@ -1,0 +1,66 @@
+alarma_backends = "Alarma deshabilitada en DEV"
+ambiente = {
+  "environment" = "DEV"
+  "prefijo" = "empresa-proyecto-dev"
+  "prefijo_lb" = "empresa-proyecto-dev"
+  "workspace" = "dev"
+}
+ambientes_soportados = [
+  "dev",
+  "prod",
+  "qa",
+]
+backends = {
+  "empresa-proyecto-dev-backend-1" = "10.10.0.126"
+  "empresa-proyecto-dev-backend-2" = "10.10.1.184"
+}
+config_aplicada = {
+  "backends" = 2
+  "retencion_backups" = 1
+  "tipo_instancia" = "t3.micro"
+}
+db_password = <sensitive>
+nat_gateway = "NAT deshabilitado en DEV"
+proteccion_datos = {
+  "deletion_protection" = false
+  "multi_az" = false
+  "restaurado_desde" = "ninguno (base nueva)"
+  "retencion_backups" = 1
+  "snapshot_final" = "Sin snapshot final (dev con conservar_datos = false)"
+}
+rds_conexion = {
+  "accesible" = "Si, desde 201.188.95.109/32"
+  "base" = "empresa_proyecto"
+  "host" = "empresa-proyecto-dev-mysql.c30skgsosmcc.us-east-1.rds.amazonaws.com"
+  "puerto" = 3306
+  "usuario" = "admin"
+}
+rds_endpoint = "empresa-proyecto-dev-mysql.c30skgsosmcc.us-east-1.rds.amazonaws.com:3306"
+red = {
+  "gateway_vpc" = "10.10.0.1"
+  "mascara" = "255.255.0.0"
+  "subredes_datos" = tolist([
+    "10.10.20.0/24",
+    "10.10.21.0/24",
+  ])
+  "subredes_privadas" = tolist([
+    "Sin subredes privadas en DEV",
+  ])
+  "subredes_publicas" = [
+    "10.10.0.0/24",
+    "10.10.1.0/24",
+  ]
+  "vpc_cidr" = "10.10.0.0/16"
+  "vpc_id" = "vpc-025afb066c516e9cf"
+  "zonas" = tolist([
+    "us-east-1a",
+    "us-east-1b",
+  ])
+}
+reglas_admin_activas = [
+  "http-publico: puerto 80 desde 0.0.0.0/0",
+  "ssh-admin: puerto 22 desde 201.188.95.109/32",
+  "mysql-admin: puerto 3306 desde 201.188.95.109/32",
+]
+url_backends = "http://empresa-proyecto-dev-api-1245434527.us-east-1.elb.amazonaws.com"
+url_sitio_estatico = "http://empresa-proyecto-dev-web-918295572.us-east-1.elb.amazonaws.com"

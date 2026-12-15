@@ -1,0 +1,38 @@
+#!/bin/bash
+# Generado con templatefile(): el ambiente y los integrantes vienen de Terraform.
+set -euxo pipefail
+
+apt-get update -y
+apt-get install -y apache2
+
+cat > /var/www/html/index.html <<'HTML'
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>${empresa} - ${proyecto} - ${ambiente}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 3rem; background: #f4f6f8; color: #1f2933; }
+    .ambiente { display: inline-block; padding: .4rem 1rem; border-radius: 6px; background: #1f4e79; color: #fff; font-size: 1.6rem; }
+  </style>
+</head>
+<body>
+  <h1>${empresa} &middot; ${proyecto}</h1>
+  <p>Ambiente: <span class="ambiente">${ambiente}</span></p>
+  <h2>Integrantes</h2>
+  <ul>
+%{ for nombre in integrantes ~}
+    <li>${nombre}</li>
+%{ endfor ~}
+  </ul>
+  <p>Infraestructura como Código I (AUY1103) &middot; Evaluación Parcial 3</p>
+</body>
+</html>
+HTML
+
+# Metadatos del despliegue generados con jsonencode()
+cat > /var/www/html/info.json <<'JSON'
+${info_json}
+JSON
+
+systemctl enable --now apache2

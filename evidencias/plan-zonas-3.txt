@@ -1,0 +1,229 @@
+data.http.mi_ip: Reading...
+random_password.db: Refreshing state... [id=none]
+random_id.snapshot: Refreshing state... [id=E-Xl]
+data.http.mi_ip: Read complete after 0s [id=https://checkip.amazonaws.com]
+data.aws_ami.ubuntu: Reading...
+data.aws_availability_zones.disponibles: Reading...
+module.vpc.aws_vpc.this[0]: Refreshing state... [id=vpc-025afb066c516e9cf]
+data.aws_availability_zones.disponibles: Read complete after 1s [id=us-east-1]
+data.aws_ami.ubuntu: Read complete after 1s [id=ami-08b275ac6cc5dbefb]
+terraform_data.vpc_actual: Refreshing state... [id=f95e282d-01f8-1995-efa4-d3731ca801b1]
+module.vpc.aws_default_security_group.this[0]: Refreshing state... [id=sg-0ec99accef9b695a6]
+module.vpc.aws_default_route_table.default[0]: Refreshing state... [id=rtb-087f05490915ab98e]
+aws_security_group.alb: Refreshing state... [id=sg-0d100974430634c8f]
+aws_lb_target_group.this["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:654654614717:targetgroup/empresa-proyecto-dev-web-tg/e6cd9c6076b1fa62]
+module.vpc.aws_default_network_acl.this[0]: Refreshing state... [id=acl-0cd1d1e9e70cb0fa4]
+aws_lb_target_group.this["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:654654614717:targetgroup/empresa-proyecto-dev-api-tg/8690aeca1431deeb]
+module.vpc.aws_internet_gateway.this[0]: Refreshing state... [id=igw-016c861c0f94c95f0]
+module.vpc.aws_route_table.public[0]: Refreshing state... [id=rtb-030ac8f56acb73fa1]
+module.vpc.aws_subnet.database[0]: Refreshing state... [id=subnet-0c2f6ea61e5e9e75d]
+module.vpc.aws_subnet.database[1]: Refreshing state... [id=subnet-06cba6d2d564ba659]
+module.vpc.aws_subnet.public[0]: Refreshing state... [id=subnet-0005458a6e70d46e8]
+module.vpc.aws_subnet.public[1]: Refreshing state... [id=subnet-025dcadda34edb576]
+module.vpc.aws_route_table.database[0]: Refreshing state... [id=rtb-0273a6433130265b8]
+aws_security_group.servidores: Refreshing state... [id=sg-0d516f374b1b88682]
+module.vpc.aws_route.public_internet_gateway[0]: Refreshing state... [id=r-rtb-030ac8f56acb73fa11080289494]
+module.vpc.aws_route_table_association.public[1]: Refreshing state... [id=rtbassoc-0b169e0bef757389b]
+module.vpc.aws_route_table_association.public[0]: Refreshing state... [id=rtbassoc-0564ba810e0824058]
+aws_db_subnet_group.this: Refreshing state... [id=empresa-proyecto-dev-db-subnets]
+aws_lb.this["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:654654614717:loadbalancer/app/empresa-proyecto-dev-web/ad72ea89d820ee6c]
+aws_lb.this["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:654654614717:loadbalancer/app/empresa-proyecto-dev-api/2d073a2f7236ef27]
+aws_security_group.rds: Refreshing state... [id=sg-03c88424a819c6211]
+module.servidor_estatico.aws_instance.this: Refreshing state... [id=i-0fb8fdacd6d45efe2]
+module.vpc.aws_route_table_association.database[1]: Refreshing state... [id=rtbassoc-0da0f68cfde1ba7af]
+module.vpc.aws_route_table_association.database[0]: Refreshing state... [id=rtbassoc-0d56f2c347bccc6d9]
+module.servidor_backend[1].aws_instance.this: Refreshing state... [id=i-05415a96eb019e100]
+module.servidor_backend[0].aws_instance.this: Refreshing state... [id=i-0a581b022636a20e5]
+module.vpc.aws_route.database_internet_gateway[0]: Refreshing state... [id=r-rtb-0273a6433130265b81080289494]
+aws_db_instance.mysql: Refreshing state... [id=db-5U4ILLNTQYYUA3ZGDHWX5U55X4]
+aws_lb_listener.this["web"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:654654614717:listener/app/empresa-proyecto-dev-web/ad72ea89d820ee6c/9333b84cfc3949e5]
+aws_lb_listener.this["api"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:654654614717:listener/app/empresa-proyecto-dev-api/2d073a2f7236ef27/99a49a1804e00ee8]
+aws_lb_target_group_attachment.web: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:654654614717:targetgroup/empresa-proyecto-dev-web-tg/e6cd9c6076b1fa62,i-0fb8fdacd6d45efe2,80]
+aws_lb_target_group_attachment.api["backend-2"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:654654614717:targetgroup/empresa-proyecto-dev-api-tg/8690aeca1431deeb,i-05415a96eb019e100,80]
+aws_lb_target_group_attachment.api["backend-1"]: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:654654614717:targetgroup/empresa-proyecto-dev-api-tg/8690aeca1431deeb,i-0a581b022636a20e5,80]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # aws_db_subnet_group.this will be updated in-place
+  ~ resource "aws_db_subnet_group" "this" {
+        id                      = "empresa-proyecto-dev-db-subnets"
+        name                    = "empresa-proyecto-dev-db-subnets"
+      ~ subnet_ids              = [
+          - "subnet-06cba6d2d564ba659",
+          - "subnet-0c2f6ea61e5e9e75d",
+        ] -> (known after apply)
+        tags                    = {
+            "Name" = "empresa-proyecto-dev-db-subnets"
+        }
+        # (7 unchanged attributes hidden)
+    }
+
+  # aws_lb.this["api"] will be updated in-place
+  ~ resource "aws_lb" "this" {
+        id                                                           = "arn:aws:elasticloadbalancing:us-east-1:654654614717:loadbalancer/app/empresa-proyecto-dev-api/2d073a2f7236ef27"
+        name                                                         = "empresa-proyecto-dev-api"
+      ~ subnets                                                      = [
+          - "subnet-0005458a6e70d46e8",
+          - "subnet-025dcadda34edb576",
+        ] -> (known after apply)
+        tags                                                         = {
+            "Name" = "empresa-proyecto-dev-api"
+            "Rol"  = "Backends Docker"
+        }
+        # (28 unchanged attributes hidden)
+
+      ~ subnet_mapping (known after apply)
+      - subnet_mapping {
+          - subnet_id            = "subnet-0005458a6e70d46e8" -> null
+            # (4 unchanged attributes hidden)
+        }
+      - subnet_mapping {
+          - subnet_id            = "subnet-025dcadda34edb576" -> null
+            # (4 unchanged attributes hidden)
+        }
+
+        # (3 unchanged blocks hidden)
+    }
+
+  # aws_lb.this["web"] will be updated in-place
+  ~ resource "aws_lb" "this" {
+        id                                                           = "arn:aws:elasticloadbalancing:us-east-1:654654614717:loadbalancer/app/empresa-proyecto-dev-web/ad72ea89d820ee6c"
+        name                                                         = "empresa-proyecto-dev-web"
+      ~ subnets                                                      = [
+          - "subnet-0005458a6e70d46e8",
+          - "subnet-025dcadda34edb576",
+        ] -> (known after apply)
+        tags                                                         = {
+            "Name" = "empresa-proyecto-dev-web"
+            "Rol"  = "Sitio estatico"
+        }
+        # (28 unchanged attributes hidden)
+
+      ~ subnet_mapping (known after apply)
+      - subnet_mapping {
+          - subnet_id            = "subnet-0005458a6e70d46e8" -> null
+            # (4 unchanged attributes hidden)
+        }
+      - subnet_mapping {
+          - subnet_id            = "subnet-025dcadda34edb576" -> null
+            # (4 unchanged attributes hidden)
+        }
+
+        # (3 unchanged blocks hidden)
+    }
+
+  # module.vpc.aws_route_table_association.database[2] will be created
+  + resource "aws_route_table_association" "database" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = "rtb-0273a6433130265b8"
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_route_table_association.public[2] will be created
+  + resource "aws_route_table_association" "public" {
+      + id             = (known after apply)
+      + region         = "us-east-1"
+      + route_table_id = "rtb-030ac8f56acb73fa1"
+      + subnet_id      = (known after apply)
+    }
+
+  # module.vpc.aws_subnet.database[2] will be created
+  + resource "aws_subnet" "database" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1c"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.10.22.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = false
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Name" = "empresa-proyecto-dev-vpc-db-us-east-1c"
+        }
+      + tags_all                                       = {
+          + "Asignatura"  = "AUY1103"
+          + "Criticidad"  = "Baja"
+          + "Empresa"     = "Empresa"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "empresa-proyecto-dev-vpc-db-us-east-1c"
+          + "Owner"       = "Felipe González"
+          + "Project"     = "Proyecto"
+        }
+      + vpc_id                                         = "vpc-025afb066c516e9cf"
+    }
+
+  # module.vpc.aws_subnet.public[2] will be created
+  + resource "aws_subnet" "public" {
+      + arn                                            = (known after apply)
+      + assign_ipv6_address_on_creation                = false
+      + availability_zone                              = "us-east-1c"
+      + availability_zone_id                           = (known after apply)
+      + cidr_block                                     = "10.10.2.0/24"
+      + enable_dns64                                   = false
+      + enable_resource_name_dns_a_record_on_launch    = false
+      + enable_resource_name_dns_aaaa_record_on_launch = false
+      + id                                             = (known after apply)
+      + ipv6_cidr_block                                = (known after apply)
+      + ipv6_cidr_block_association_id                 = (known after apply)
+      + ipv6_native                                    = false
+      + map_public_ip_on_launch                        = true
+      + owner_id                                       = (known after apply)
+      + private_dns_hostname_type_on_launch            = (known after apply)
+      + region                                         = "us-east-1"
+      + tags                                           = {
+          + "Name" = "empresa-proyecto-dev-vpc-public-us-east-1c"
+        }
+      + tags_all                                       = {
+          + "Asignatura"  = "AUY1103"
+          + "Criticidad"  = "Baja"
+          + "Empresa"     = "Empresa"
+          + "Environment" = "DEV"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "empresa-proyecto-dev-vpc-public-us-east-1c"
+          + "Owner"       = "Felipe González"
+          + "Project"     = "Proyecto"
+        }
+      + vpc_id                                         = "vpc-025afb066c516e9cf"
+    }
+
+Plan: 4 to add, 3 to change, 0 to destroy.
+
+Changes to Outputs:
+  ~ red                  = {
+      ~ subredes_datos    = [
+            # (1 unchanged element hidden)
+            "10.10.21.0/24",
+          + "10.10.22.0/24",
+        ]
+      ~ subredes_publicas = [
+            # (1 unchanged element hidden)
+            "10.10.1.0/24",
+          + "10.10.2.0/24",
+        ]
+      ~ zonas             = [
+            # (1 unchanged element hidden)
+            "us-east-1b",
+          + "us-east-1c",
+        ]
+        # (5 unchanged attributes hidden)
+    }
+
+─────────────────────────────────────────────────────────────────────────────
+
+Note: You didn't use the -out option to save this plan, so Terraform can't
+guarantee to take exactly these actions if you run "terraform apply" now.
