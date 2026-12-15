@@ -17,6 +17,7 @@ terraform.log
 !dev.tfvars
 !qa.tfvars
 !prod.tfvars
+!staging.tfvars
 
 # Credenciales
 .aws/
